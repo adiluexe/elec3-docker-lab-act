@@ -10,6 +10,138 @@
 
 **Bathala** is a single-player, deck-building roguelike set in a world steeped in Filipino mythology. The core of the game revolves around a unique **poker-based combat system** where you are the Babaylan, a spiritual leader tasked with restoring cosmic harmony in a corrupted realm.
 
+## 🐳 Docker Lab Activity
+
+### Prerequisites
+- **Docker** (v20 or higher)
+- **Git** (for cloning the repository)
+
+### Docker Lab Activity Instructions
+
+This section provides detailed instructions for the Docker lab activity. Follow these steps to containerize the Bathala promotional website application.
+
+#### Step 1: Understanding the Dockerfile
+The project includes a pre-configured `Dockerfile` that:
+- Uses a Node.js 18 Alpine base image for building
+- Installs project dependencies
+- Builds the React application
+- Uses Nginx to serve the static files
+- Exposes port 80 for web access
+
+#### Step 2: Building the Docker Image
+
+1. **Open your terminal/command prompt**
+   Navigate to the project directory where the Dockerfile is located
+
+2. **Build the Docker image**
+   ```bash
+   docker build -t bathala-website .
+   ```
+   This command will:
+   - Create a Docker image named `bathala-website`
+   - Use the current directory (.) as the build context
+   - Execute the instructions in the Dockerfile
+   - Create a multi-stage build (Node.js for build, Nginx for serving)
+
+3. **Verify the image was created**
+   ```bash
+   docker images | grep bathala-website
+   ```
+
+#### Step 3: Running the Docker Container
+
+1. **Run the Docker container**
+   ```bash
+   docker run -p 8080:80 bathala-website
+   ```
+   This command will:
+   - Start a container from the `bathala-website` image
+   - Map container port 80 to host port 8080
+   - Serve the website via Nginx
+
+2. **Open your browser**
+   Navigate to `http://localhost:8080` to view the website
+
+#### Step 4: Testing and Verification
+
+1. **Run container in background (detached mode)**
+   ```bash
+   docker run -d -p 8080:80 --name bathala-container bathala-website
+   ```
+
+2. **Check running containers**
+   ```bash
+   docker ps
+   ```
+
+3. **View container logs**
+   ```bash
+   docker logs bathala-container
+   ```
+
+4. **Stop the container**
+   ```bash
+   docker stop bathala-container
+   ```
+
+5. **Remove the container**
+   ```bash
+   docker rm bathala-container
+   ```
+
+#### Step 5: Advanced Docker Commands
+
+1. **Build with custom tag**
+   ```bash
+   docker build -t bathala-website:latest .
+   ```
+
+2. **Run with custom port**
+   ```bash
+   docker run -p 3000:80 bathala-website
+   ```
+
+3. **Run with environment variables**
+   ```bash
+   docker run -e NODE_ENV=production -p 8080:80 bathala-website
+   ```
+
+4. **Build with custom build arguments**
+   ```bash
+   docker build --build-arg NODE_ENV=production -t bathala-website .
+   ```
+
+#### Step 6: Docker Image Optimization Tips
+
+- The Dockerfile uses multi-stage builds to keep the final image small
+- Alpine Linux is used as the base image to reduce size
+- Unnecessary build dependencies are not included in the final image
+- Nginx serves static files efficiently
+
+#### Step 7: Troubleshooting Common Issues
+
+1. **Port already in use**
+   - Change the host port: `docker run -p 8081:80 bathala-website`
+
+2. **Permission errors**
+   - Ensure Docker daemon is running with appropriate permissions
+
+3. **Build context too large**
+   - Check your `.dockerignore` file to exclude unnecessary files
+
+4. **Container exits immediately**
+   - Check the container logs with `docker logs <container_id>`
+
+### Lab Exercise Tasks
+Complete the following tasks as part of your Docker lab activity:
+
+1. Build the Docker image and verify it exists
+2. Run the container and access the website via browser
+3. Stop and remove the container
+4. Tag the image with a custom version
+5. Explore container logs and system resources
+6. Document any errors encountered and their solutions
+
 ### 🎮 Key Features
 
 - **Strategic Poker-Based Combat**: Form powerful poker hands to attack, defend, and unleash special abilities
