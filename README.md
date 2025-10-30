@@ -12,6 +12,14 @@
 
 ## 🐳 Docker Lab Activity
 
+### Group JAD
+
+- Exequel Adizon
+- Exequel Adizon
+- Exequel Adizon
+- Exequel Adizon
+- Exequel Adizon
+
 ### Prerequisites
 - **Docker** (v20 or higher)
 - **Git** (for cloning the repository)
