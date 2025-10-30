@@ -1,16 +1,4 @@
-# Bathala - Promotional Website
-
-<div align="center">
-  <h1>🃏 BATHALA 🃏</h1>
-  <p><em>Mend the Shattered Balance</em></p>
-  <p>A Filipino mythology-inspired roguelike where poker meets ancient spirits</p>
-</div>
-
-## 🌟 About the Game
-
-**Bathala** is a single-player, deck-building roguelike set in a world steeped in Filipino mythology. The core of the game revolves around a unique **poker-based combat system** where you are the Babaylan, a spiritual leader tasked with restoring cosmic harmony in a corrupted realm.
-
-## 🐳 Docker Lab Activity
+## 🐳 ELEC3 Docker Lab Activity
 
 ### Group JAD
 
@@ -140,15 +128,20 @@ The project includes a pre-configured `Dockerfile` that:
 4. **Container exits immediately**
    - Check the container logs with `docker logs <container_id>`
 
-### Lab Exercise Tasks
-Complete the following tasks as part of your Docker lab activity:
+---
 
-1. Build the Docker image and verify it exists
-2. Run the container and access the website via browser
-3. Stop and remove the container
-4. Tag the image with a custom version
-5. Explore container logs and system resources
-6. Document any errors encountered and their solutions
+# Bathala - Promotional Website
+
+<div align="center">
+  <h1>🃏 BATHALA 🃏</h1>
+  <p><em>Mend the Shattered Balance</em></p>
+  <p>A Filipino mythology-inspired roguelike where poker meets ancient spirits</p>
+</div>
+
+## 🌟 About the Game
+
+**Bathala** is a single-player, deck-building roguelike set in a world steeped in Filipino mythology. The core of the game revolves around a unique **poker-based combat system** where you are the Babaylan, a spiritual leader tasked with restoring cosmic harmony in a corrupted realm.
+
 
 ### 🎮 Key Features
 
